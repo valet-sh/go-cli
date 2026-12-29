@@ -62,15 +62,16 @@ fmt-check:
 	@echo "All files properly formatted"
 
 ## lint: Run golangci-lint (auto-installs if not present)
-LINT_VERSION := v2.12.2
-LINT_BIN := $(shell go env GOPATH)/bin/golangci-lint
+LINT_VERSION := v2.16.0
+LINT_DIR := $(shell go env GOPATH)/bin/golangci-lint-$(LINT_VERSION)-$(shell go env GOVERSION)
+LINT_BIN := $(LINT_DIR)/golangci-lint
 
 lint: $(LINT_BIN)
 	$(LINT_BIN) run
 
 $(LINT_BIN):
 	@echo "Installing golangci-lint $(LINT_VERSION)..."
-	go install github.com/golangci/golangci-lint/cmd/golangci-lint@$(LINT_VERSION)
+	GOBIN=$(LINT_DIR) go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@$(LINT_VERSION)
 
 ## vet: Run go vet static analysis
 vet:
